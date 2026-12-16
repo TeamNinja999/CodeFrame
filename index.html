@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>CodeFrame — Code screenshot maker</title>
+  <meta name="description" content="Turn code into a shareable PNG. Customize syntax colors, backgrounds and spacing without sending your snippet anywhere.">
+  <meta property="og:image" content="https://teamninja999.github.io/CodeFrame/preview.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="logo.svg">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="highlight.js"></script>
+  <script defer src="render.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header>
+    <nav class="wrap" aria-label="Tools">
+      <div class="brand"><img src="logo.svg" width="34" height="34" alt="">CodeFrame</div>
+      <a class="source" href="https://github.com/TeamNinja999/CodeFrame" target="_blank" rel="noopener noreferrer" aria-label="View source on GitHub"><i data-icon="code"></i><span>Source</span></a>
+      <button id="help" class="quiet"><i data-icon="book"></i>How it works</button>
+      <button id="theme" class="square quiet" aria-label="Switch to light mode"><i data-icon="sun"></i></button>
+    </nav>
+  </header>
+  <main class="wrap">
+    <div class="intro">
+      <div>
+        <h1>Code screenshot maker<span>.</span></h1>
+        <p>Turn your snippets into polished, shareable images.</p>
+      </div>
+      <span class="privacy"><i data-icon="shield"></i> Code stays on your device</span>
+    </div>
+    <div class="workspace">
+      <section class="card settings" aria-label="Frame settings">
+        <div class="heading">
+          <h2><i data-icon="sliders"></i>Frame settings</h2>
+          <button class="quiet" id="reset" title="Reset style settings"><i data-icon="reset"></i>Reset</button>
+        </div>
+        <div class="pair">
+          <label>File name<input id="filename" value="debounce.js" placeholder="Optional" maxlength="70" autocomplete="off" spellcheck="false"></label>
+          <label>Language
+            <select id="language">
+              <option>JavaScript</option><option>TypeScript</option><option>Python</option>
+              <option>HTML</option><option>CSS</option><option>JSON</option><option>SQL</option>
+              <option>C++</option><option>Java</option><option>Shell</option><option>Plain text</option>
+            </select>
+          </label>
+        </div>
+        <label>Code theme
+          <select id="colors"><option>Midnight</option><option>Dracula</option><option>Forest</option><option>Paper</option></select>
+        </label>
+        <div class="background">
+          <div class="row"><span>Background</span><span id="bgName">Aurora</span></div>
+          <div id="swatches" role="group" aria-label="Background">
+            <label class="custom" title="Custom color"><input type="color" aria-label="Custom color" id="custom" value="#364d84"><span>+</span></label>
+          </div>
+        </div>
+        <label><span class="row">Font size <output for="size" id="fontSize"></output></span>
+          <input id="size" type="range" min="12" max="32" step="1" value="18">
+        </label>
+        <label><span class="row">Padding <output for="padding" id="space"></output></span>
+          <input id="padding" type="range" min="0" max="120" step="4" value="64">
+        </label>
+        <div class="switches">
+          <label class="row">Line numbers<input type="checkbox" role="switch" id="numbers" checked></label>
+          <label class="row">Window controls<input type="checkbox" role="switch" id="dots" checked></label>
+        </div>
+      </section>
+      <section class="card preview" aria-label="Code image">
+        <div class="toolbar">
+          <h2><span class="signal"></span>Live preview</h2>
+          <button id="edit" aria-expanded="false" aria-controls="editor"><i data-icon="edit"></i><span>Edit code</span></button>
+        </div>
+        <div id="editor" hidden>
+          <textarea id="snippet" aria-label="Code snippet" wrap="off" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="Paste or type your code here…">function debounce(fn, delay = 300) {
+  let timer;
+
+  return (...args) => {
+    clearTimeout(timer);
+    timer = setTimeout(() => fn(...args), delay);
+  };
+}</textarea>
+          <div class="row"><small id="counter"></small><small>Ctrl / ⌘ + Enter to finish</small></div>
+        </div>
+        <div id="stage">
+          <canvas id="picture" aria-label="Screenshot of the current code"></canvas>
+          <p id="error" role="alert" hidden></p>
+        </div>
+        <div class="actions">
+          <small id="dimensions"></small>
+          <select id="scale" aria-label="PNG resolution" title="PNG resolution">
+            <option value="1">1×</option><option value="2" selected>2×</option><option value="3">3×</option>
+          </select>
+          <button id="copy"><i data-icon="copy"></i>Copy image</button>
+          <button class="primary" id="download"><i data-icon="download"></i>Export PNG</button>
+        </div>
+      </section>
+    </div>
+    <noscript>Enable JavaScript to create a code image.</noscript>
+  </main>
+  <dialog id="guide" aria-labelledby="guideTitle">
+    <form method="dialog"><h2 id="guideTitle">How it works</h2><button class="quiet square" aria-label="Close"><i data-icon="x"></i></button></form>
+    <ol>
+      <li><strong>Edit code.</strong> Paste a snippet and choose its language. CodeFrame draws your text locally and never runs it. Check for secrets before sharing.</li>
+      <li><strong>Style the frame.</strong> Change the background, theme and spacing. Clear the file name and turn off window controls to hide the header. Reset keeps your code, file name and language.</li>
+      <li><strong>Save or paste.</strong> Pick a resolution and export a PNG, or copy the image directly if your browser supports it. The preview scales to fit your screen.</li>
+    </ol>
+    <p>Highlighting is approximate. Choose Plain text for a single text color. Long lines expand the frame. Tabs display as two spaces.</p>
+  </dialog>
+  <div id="toast" role="status"></div>
+</body>
+</html>

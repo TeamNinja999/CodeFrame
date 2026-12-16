@@ -1,0 +1,196 @@
+:root {
+  color-scheme: dark;
+  --bg: #0c0e11;
+  --panel: #15181c;
+  --code: #101216;
+  --control: #1e2228;
+  --hover: #2a3037;
+  --line: #2b3037;
+  --text: #f2f4f6;
+  --secondary: #d0d4db;
+  --muted: #9ca4b0;
+  --accent: #70e4ec;
+  --tint: #70e4ec;
+}
+:root.light {
+  color-scheme: light;
+  --bg: #f4f6f8;
+  --panel: #fff;
+  --code: #fcfcfd;
+  --control: #f1f3f5;
+  --hover: #e7ebee;
+  --line: #dce1e6;
+  --text: #171c22;
+  --secondary: #343c46;
+  --muted: #5f6976;
+  --tint: #116d7e;
+}
+* {box-sizing: border-box}
+body {
+  margin: 0;
+  font: 14px/1.5 "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+}
+button, input, select {font: inherit; color: inherit}
+button, select, input[type=range] {cursor: pointer}
+button, select {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  height: 38px;
+  padding: 0 15px;
+  background: var(--control);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-weight: 550;
+  transition: background .15s, color .15s;
+}
+button:hover, select:hover {background: var(--hover)}
+button:active {transform: translateY(1px)}
+button:disabled {opacity: .6; cursor: progress}
+:focus-visible {outline: 2px solid var(--tint); outline-offset: 3px}
+[hidden] {display: none !important}
+.primary {background: var(--accent); color: #0c2227; border-color: transparent; font-weight: 650}
+.primary:hover {background: #9af3fa}
+.quiet {color: var(--secondary); background: transparent; border: 0}
+.square {width: 38px; padding: 0; flex: none}
+.icon {width: 18px; height: 18px; flex: none; vertical-align: middle}
+.wrap {width: min(1180px, 92%); margin: auto}
+header {border-bottom: 1px solid var(--line)}
+nav, .brand, .intro, .privacy, h2, label, .toolbar, .actions, form {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+nav {height: 74px}
+.brand {margin-right: auto; font-size: 22px; font-weight: 710; letter-spacing: -.9px}
+#theme {border: 1px solid var(--line); border-radius: 50%}
+.source {display: flex; align-items: center; gap: 8px; color: var(--secondary); text-decoration: none; font-weight: 550; padding: 8px}
+.source:hover {color: var(--tint)}
+@media(max-width: 540px) {.source span {display: none}}
+@media(max-width: 360px) {#help {padding-inline: 3px !important}}
+.intro {margin: clamp(30px, 5vh, 64px) 0 30px; justify-content: space-between; align-items: flex-end}
+h1, h2, p {margin: 0}
+h1 {font-size: clamp(30px, 3.4vw, 44px); line-height: 1.18; letter-spacing: -.047em; font-weight: 680}
+h1 span, .privacy .icon, .toolbar h2 .icon {color: var(--tint)}
+.intro p {font-size: 16px; margin-top: 10px; color: var(--muted)}
+.privacy {gap: 7px; color: var(--muted); font-size: 13px; margin-bottom: 2px}
+.workspace {
+  display: grid;
+  grid-template-columns: 31% minmax(0, 1fr);
+  gap: 18px 24px;
+  margin-bottom: 44px;
+}
+h2 {font-size: 16px; letter-spacing: -.3px; font-weight: 620}
+.card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  overflow: hidden;
+}
+dialog {color: var(--text); background: var(--panel); width: min(480px, 92%); border: 1px solid var(--line); border-radius: 18px; padding: 24px}
+dialog::backdrop {background: #0009}
+dialog h2 {font-size: 21px}
+form {justify-content: space-between}
+ol {padding-left: 20px}
+li {margin-bottom: 15px; color: var(--secondary)}
+li::marker {color: var(--tint)}
+dialog p {color: var(--muted)}
+
+.heading, .row, #swatches {display: flex; align-items: center; justify-content: space-between}
+.settings {display: grid; padding: 18px 22px 22px; gap: 19px}
+.heading {padding-bottom: 15px; border-bottom: 1px solid var(--line)}
+.heading .icon, small, #bgName {color: var(--muted)}
+#reset {font-size: 13px; height: 28px; padding: 0 4px; gap: 6px}
+#reset .icon {width: 14px}
+.pair {display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px}
+label, .background {display: flex; align-items: stretch; flex-direction: column; gap: 9px; color: var(--secondary); font-weight: 500}
+select, #filename {width: 100%; font-size: 13px; font-weight: 400; padding: 0 9px; min-width: 0}
+#filename, textarea {border: 1px solid var(--line); background: var(--code); border-radius: 8px; height: 38px; color: var(--text)}
+#bgName {font-size: 12px}
+#swatches {gap: 7px; padding: 2px}
+#swatches > * {flex: 1; height: auto; aspect-ratio: 1; max-width: 36px; border-radius: 50%; padding: 0; border: 1px solid #8884}
+#swatches > .chosen {outline: 2px solid var(--tint); outline-offset: 3px}
+#swatches button:hover {transform: translateY(-2px)}
+.custom {position: relative; align-items: center; justify-content: center; background: var(--control); color: var(--text); font-size: 20px}
+.custom input {position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%}
+.custom:focus-within {outline: 2px solid var(--tint); outline-offset: 3px}
+.custom.chosen {text-shadow: 0 1px 3px #000; color: white}
+.row {flex-direction: row; gap: 6px}
+output {color: var(--tint); font-size: 13px}
+input[type=range] {accent-color: var(--accent); margin: 0; width: 100%}
+.switches {display: grid; border-top: 1px solid var(--line); gap: 15px; padding-top: 18px}
+input[role=switch] {appearance: none; background: #646f7d; width: 36px; margin: 0; border-radius: 20px; padding: 3px; cursor: pointer}
+input[role=switch]::after {content: ""; display: block; border-radius: 50%; width: 15px; height: 15px; background: white; transition: transform .15s}
+input[role=switch]:checked {background: var(--accent)}
+input[role=switch]:checked::after {transform: translateX(15px); background: #15252c}
+.preview {display: flex; flex-direction: column; min-width: 0}
+.toolbar, .actions {padding: 15px 20px}
+.toolbar {justify-content: space-between; border-bottom: 1px solid var(--line)}
+.signal {width: 8px; height: 8px; background: var(--tint); border-radius: 50%; box-shadow: 0 0 0 4px #70e4ec16; margin: 0 4px}
+#edit {height: 34px; font-size: 13px; gap: 8px; padding: 0 12px}
+#edit .icon {width: 16px}
+#edit[aria-expanded=true] {background: var(--accent); color: #0c2227}
+#editor {padding: 15px 20px 10px; border-bottom: 1px solid var(--line)}
+textarea {display: block; width: 100%; height: 190px; padding: 14px; resize: vertical; font: 14px/1.6 Consolas, monospace; tab-size: 2; margin-bottom: 9px}
+#stage {
+  flex: 1; position: relative; min-height: 250px; display: grid; place-items: center;
+  background: radial-gradient(var(--line) .85px, transparent 1px) center/16px 16px, var(--code);
+}
+canvas {position: absolute; max-width: 93%; max-height: 92%; border-radius: 6px; cursor: text}
+#error {max-width: 90%; padding: 14px; color: var(--secondary); background: var(--panel); border-radius: 8px; text-align: center}
+.actions {border-top: 1px solid var(--line); padding-block: 18px; white-space: nowrap}
+#dimensions {font-size: 13px; margin-right: auto; font-variant-numeric: tabular-nums}
+#scale {width: 64px}
+#toast:not(:empty) {position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); border-radius: 10px; padding: 12px 20px; background: var(--text); color: var(--bg); width: max-content; max-width: 90%; box-shadow: 0 4px 12px #0003}
+@media(max-height: 835px) and (min-width: 881px) {
+  nav {height: 60px}
+  .intro {margin: 20px 0}
+  h1 {font-size: 35px}
+  .intro p {margin-top: 4px}
+  .settings {gap: 13px; padding-block: 14px}
+  .heading {padding-bottom: 10px}
+  .switches {padding-top: 13px; gap: 12px}
+  .workspace {margin-bottom: 18px}
+  .toolbar, .actions {padding-block: 12px}
+}
+@media(max-width: 1080px) {
+  .workspace {grid-template-columns: 306px minmax(0, 1fr); gap: 16px}
+  .settings, .toolbar, .actions {padding-inline: 15px}
+  .actions {gap: 7px}
+  .actions button {padding: 0 11px; font-size: 13px}
+  .privacy {display: none}
+}
+@media(max-width: 880px) {
+  .wrap {max-width: 660px}
+  nav {height: 62px; gap: 2px}
+  .brand {font-size: 19px; gap: 7px}
+  .brand img {width: 29px; height: 29px}
+  #help {font-size: 13px; padding-inline: 9px}
+  .intro {display: block; margin: 20px 0}
+  .intro p {font-size: 14px; margin-top: 5px}
+  .privacy {display: flex; font-size: 12px; margin-top: 8px}
+  .workspace {display: flex; flex-direction: column}
+  .preview {order: -1}
+  #stage {height: min(58vw,410px); flex: none; min-height: 210px}
+  .toolbar, .actions, #editor {padding: 12px}
+  .settings {gap: 16px}
+  textarea {font-size: 16px}
+}
+@media(max-width: 550px) {
+  #help .icon {display: none}
+  .actions {display: grid; grid-template-columns: auto 1fr 1fr}
+  #dimensions {grid-column: 1/-1; font-size: 12px; margin-bottom: 3px}
+  #scale {width: 52px; padding: 0 4px}
+  .actions button {gap: 6px; padding-inline: 6px}
+  #swatches {gap: 9px}
+  h1 {font-size: clamp(24px,7.4vw,32px)}
+}
+@media(max-width: 370px) {
+  .brand {font-size: 16px}
+  .source {padding: 5px}
+  .actions .icon {display: none}
+  #editor small {font-size: 10px}
+}
